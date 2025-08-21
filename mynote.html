@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔐 Secret Language Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #333;
+    }
+    textarea {
+      width: 90%;
+      height: 120px;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔐 Secret Language Converter</h1>
+
+  <textarea id="inputText" placeholder="Enter text here..."></textarea>
+  <br>
+
+  <button onclick="toSecret()">Convert to Secret</button>
+  <button onclick="toEnglish()">Convert to English</button>
+
+  <h3>Output:</h3>
+  <textarea id="outputText" readonly></textarea>
+
+  <script>
+    const map = {
+      "A": "!", "B": "+", "C": "π", "D": "©", "E": "%",
+      "F": "&", "G": "=", "H": "#", "I": "?", "J": "∆",
+      "K": "@", "L": "$", "M": "^", "N": "*", "O": "~",
+      "P": "`", "Q": "|", "R": "√", "S": "§", "T": "¥",
+      "U": ">", "V": "<", "W": "/", "X": ":", "Y": ";",
+      "Z": "}"
+    };
+
+    const reverseMap = Object.fromEntries(
+      Object.entries(map).map(([k, v]) => [v, k])
+    );
+
+    function toSecret() {
+      let text = document.getElementById("inputText").value.toUpperCase();
+      let result = "";
+      for (let char of text) {
+        result += map[char] || char;
+      }
+      document.getElementById("outputText").value = result;
+    }
+
+    function toEnglish() {
+      let text = document.getElementById("inputText").value;
+      let result = "";
+      for (let char of text) {
+        result += reverseMap[char] || char;
+      }
+      document.getElementById("outputText").value = result;
+    }
+  </script>
+</body>
+</html>
